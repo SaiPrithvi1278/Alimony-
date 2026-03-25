@@ -29,6 +29,12 @@ def main() -> None:
     parser.add_argument("--text-backbone", default="law-ai/InLegalBERT")
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument(
+        "--model-mode",
+        choices=["all", "structured"],
+        default="all",
+        help="Train all models or only the structured baseline pipeline.",
+    )
     args = parser.parse_args()
 
     rows = load_rows(Path(args.dataset_csv))
@@ -41,28 +47,30 @@ def main() -> None:
     save_structured_artifacts(structured_classifier, structured_regressor, output_dir / "structured")
     evaluate_structured_models(structured_classifier, structured_regressor, test_rows, output_dir / "structured")
 
-    train_text_or_hybrid_model(
-        train_rows,
-        validation_rows,
-        backbone_name=args.text_backbone,
-        output_dir=output_dir / "text",
-        mode="text",
-        epochs=args.epochs,
-        batch_size=args.batch_size,
-    )
-    train_text_or_hybrid_model(
-        train_rows,
-        validation_rows,
-        backbone_name=args.text_backbone,
-        output_dir=output_dir / "hybrid",
-        mode="hybrid",
-        epochs=args.epochs,
-        batch_size=args.batch_size,
-    )
+    if args.model_mode == "all":
+        train_text_or_hybrid_model(
+            train_rows,
+            validation_rows,
+            backbone_name=args.text_backbone,
+            output_dir=output_dir / "text",
+            mode="text",
+            epochs=args.epochs,
+            batch_size=args.batch_size,
+        )
+        train_text_or_hybrid_model(
+            train_rows,
+            validation_rows,
+            backbone_name=args.text_backbone,
+            output_dir=output_dir / "hybrid",
+            mode="hybrid",
+            epochs=args.epochs,
+            batch_size=args.batch_size,
+        )
 
     with (output_dir / "training_manifest.json").open("w", encoding="utf-8") as handle:
         json.dump(
             {
+                "model_mode": args.model_mode,
                 "text_backbone": args.text_backbone,
                 "epochs": args.epochs,
                 "batch_size": args.batch_size,
