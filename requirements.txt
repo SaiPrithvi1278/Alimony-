@@ -1,0 +1,7 @@
+streamlit==1.50.0
+transformers==4.57.1
+torch
+accelerate
+safetensors
+numpy>=2,<3
+scikit-learn>=1.7,<1.9

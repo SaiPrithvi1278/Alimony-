@@ -1,0 +1,39 @@
+# Python environments
+.venv/
+venv/
+venv*/
+ENV/
+env/
+venv311/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test / tool cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+
+# Build / logs
+*.log
+
+# Generated artifacts
+artifacts/
+
+# Large local model folders
+alimony_bert_model/
+
+# ML Models (IMPORTANT)
+*.pt
+*.pth
+*.pkl
+*.safetensors
